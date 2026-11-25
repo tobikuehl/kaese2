@@ -1,0 +1,38 @@
+{% for meta in page.metadata %}
+    {% if meta.name %}<meta name="{{ meta.name }}" content="{{ meta.content|e('html_attr') }}" />{% endif %}
+    {% if meta.property %}<meta property="{{ meta.property }}" content="{{ meta.content|e('html_attr') }}" />{% endif %}
+    {% if meta.http_equiv %}<meta http-equiv="{{ meta.http_equiv }}" content="{{ meta.content|e('html_attr') }}" />{% endif %}
+{% endfor %}
+
+{# 1. Standard-Metadaten (inkl. description aus Frontmatter/site.yaml) und Core-Tags laden #}
+{% include '@grav/partials/metadata.html.twig' %}
+
+{# 2. OpenGraph-Fallbacks nur ausgeben, wenn sie nicht schon im Frontmatter definiert wurden #}
+{% if not page.metadata['og:title'] %}
+    <meta property="og:title" content="{{ page.title|e('html_attr') }}" />
+{% endif %}
+
+{% if not page.metadata['og:description'] and page.metadata.description %}
+    <meta property="og:description" content="{{ page.metadata.description.content|e('html_attr') }}" />
+{% endif %}
+
+{% if not page.metadata['og:url'] %}
+    <meta property="og:url" content="{{ page.url(true, true) }}" />
+{% endif %}
+
+{% if not page.metadata['og:site_name'] and site.title %}
+    <meta property="og:site_name" content="{{ site.title|e('html_attr') }}" />
+{% endif %}
+
+{% if not page.metadata['og:type'] %}
+    <meta property="og:type" content="website" />
+{% endif %}
+
+{# 3. og:image Fallback-Kette: Frontmatter -> Erstes Seitenbild -> site.yaml #}
+{% if not page.metadata['og:image'] %}
+    {% if page.media.images|first %}
+        <meta property="og:image" content="{{ (page.media.images|first).url(true) }}" />
+    {% elseif site.default_og_image %}
+        <meta property="og:image" content="{{ url(site.default_og_image, true) }}" />
+    {% endif %}
+{% endif %}

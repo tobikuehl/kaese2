@@ -1,0 +1,174 @@
+<footer id="footer" class="section section-tight">
+    <div class="container">
+        <p>
+            <a href="{{ url('/standorte/berlin-kreuzberg') }}">Berlin-Kreuzberg</a> &middot;
+            <a href="{{ url('/standorte/berlin-mitte') }}">Berlin-Mitte</a> &middot;
+            <a href="{{ url('/info/faq') }}">FAQ</a> &middot;
+            <a href="{{ url('/kontakt') }}">Kontakt</a> &middot;
+            <a href="https://www.provenexpert.com/osteopathie-tobias-kuehl/" target="_blank" rel="noopener">ProvenExpert</a> &middot;
+            <a href="{{ url('/info/impressum') }}">Impressum</a> &middot;
+            <a href="{{ url('/info/datenschutz') }}">Datenschutz</a>
+        </p>
+        <p class="text-muted">
+            &copy; {{ "now"|date("Y") }} Tobias Kühl, M.Sc. &ndash; Osteopathie &amp; Heilpraktiker in Berlin
+        </p>
+    </div>
+    <a href="{{ url('/info/erfahrungen') }}" class="floating-trust-badge" aria-label="Patientenerfahrungen und Bewertungen ansehen">
+    <span class="trust-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+    <span class="trust-text"><strong>4,95</strong> Patientenerfahrungen</span>
+</a>
+
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://osteo-kuehl.net",
+      "name": "Tobias Kühl",
+      "honorificSuffix": "M.Sc.",
+      "jobTitle": "Osteopath und Heilpraktiker",
+      "url": "https://osteo-kuehl.net",
+      "sameAs": [
+        "https://orcid.org/0009-0004-8784-9548",
+        "https://github.com/tobikuehl",
+        "https://www.provenexpert.com/osteopathie-tobias-kuehl/"
+      ]
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Osteopathie Tobias Kühl – Berlin-Kreuzberg",
+      "url": "https://osteo-kuehl.net/standorte/berlin-kreuzberg",
+      "founder": { "@id": "https://osteo-kuehl.net" },
+      "email": "kontakt@osteo-kuehl.net",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Am Tempelhofer Berg 7d",
+        "addressLocality": "Berlin",
+        "postalCode": "10965",
+        "addressCountry": "DE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 52.4862,
+        "longitude": 13.3853
+      },
+      "medicineSystem": "https://schema.org/Osteopathic",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Therapeutische Leistungen",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "price": "125.00",
+            "priceCurrency": "EUR",
+            "description": "Individuelle osteopathische Behandlung nach dem Gebührenverzeichnis für Heilpraktiker (GebüH).",
+            "itemOffered": {
+              "@type": "MedicalTherapy",
+              "name": "Osteopathie",
+              "sameAs": "https://www.wikidata.org/wiki/Q325253"
+            }
+          },
+          {
+            "@type": "Offer",
+            "description": "Dry Needling (Schmerztherapie) bei myofaszialen Triggerpunkten.",
+            "itemOffered": {
+              "@type": "MedicalTherapy",
+              "name": "Dry Needling",
+              "sameAs": "https://www.wikidata.org/wiki/Q1261559"
+            }
+          }
+        ]
+      },
+      "priceRange": "$$",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.95",
+        "reviewCount": "10",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Terminvereinbarung",
+        "email": "termine@osteo-kuehl.net"
+      }
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Osteopathie Tobias Kühl – Berlin-Mitte",
+      "url": "https://osteo-kuehl.net/standorte/berlin-mitte",
+      "founder": { "@id": "https://osteo-kuehl.net" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Französische Str. 15",
+        "addressLocality": "Berlin",
+        "postalCode": "10117",
+        "addressCountry": "DE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 52.5144,
+        "longitude": 13.3878
+      },
+      "medicineSystem": "https://schema.org/Osteopathic",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Therapeutische Leistungen",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "price": "140.00",
+            "priceCurrency": "EUR",
+            "description": "Osteopathie-Sitzung nach dem Gebührenverzeichnis für Heilpraktiker (GebüH).",
+            "itemOffered": {
+              "@type": "MedicalTherapy",
+              "name": "Osteopathie",
+              "sameAs": "https://www.wikidata.org/wiki/Q325253"
+            }
+          },
+          {
+            "@type": "Offer",
+            "description": "Dry Needling (Schmerztherapie) bei myofaszialen Triggerpunkten.",
+            "itemOffered": {
+              "@type": "MedicalTherapy",
+              "name": "Dry Needling",
+              "sameAs": "https://www.wikidata.org/wiki/Q1261559"
+            }
+          }
+        ]
+      },
+      "priceRange": "$$",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.95",
+        "reviewCount": "10",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Terminvereinbarung",
+        "email": "termine@osteo-kuehl.net"
+      },
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.doctolib.de/osteopath/berlin/tobias-kuehl",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        },
+        "result": {
+          "@type": "Reservation",
+          "name": "Terminvereinbarung Osteopathie"
+        }
+      }
+    }
+  ]
+}
+</script>

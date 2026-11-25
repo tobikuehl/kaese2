@@ -1,0 +1,544 @@
+/* ======================================================================== */
+/* 0. FARBVARIABLEN (Abgestimmt auf Hero-Banner: Creme, Schiefer & Mint)    */
+/* ======================================================================== */
+:root,
+html[data-theme="light"] {
+    --ok-bg: #FBFBF9;                 /* Dezentes, klares Alabaster-Weiß (kaum Gelb) */
+    --ok-bg-nav: rgba(251, 251, 249, 0.92);
+    --ok-surface: #EDF5F2;            /* Deutlich helleres, feines Mint für Karten, FAQ & Footer */
+    --ok-surface-hover: #E2EFEA;
+    --ok-section-alt: #F2F5F4;        /* Sehr sanftes, kühles Salbei-Grau für .bg-gray */
+    --ok-quote-bg: #F4F7F6;           /* Dezenter Hauch von Salbei-Weiß für Zitate */
+    --ok-text: #272B2A;               /* Klares Anthrazit mit minimal kühler Note */
+    --ok-text-muted: #4D5553;
+    --ok-accent: #1F6E68;             /* Kräftiges Tief-Türkis für Buttons & Links */
+    --ok-accent-hover: #16524D;
+    --ok-accent-contrast: #FBFBF9;
+    --ok-border: rgba(31, 110, 104, 0.16);
+    --ok-glass-bg: rgba(251, 251, 249, 0.70);
+    --ok-glass-border: rgba(31, 110, 104, 0.18);
+}
+
+
+html[data-theme="dark"] {
+    --ok-bg: #161B1A;                 /* Tiefes Schiefer-Anthrazit (Shirt-Ton) */
+    --ok-bg-nav: rgba(22, 27, 26, 0.90);
+    --ok-surface: #1F2826;            /* Dunkles Salbei-Schiefer für Karten/Footer */
+    --ok-surface-hover: #263230;
+    --ok-section-alt: #1C2322;        /* Leicht abgesetztes Schiefer-Salbei für .bg-gray */
+    --ok-quote-bg: #1B2221;           /* Ruhiges, warmes Dunkel-Schiefer für Zitate */
+    --ok-text: #F2EFE9;               /* Warmes Creme-Weiß */
+    --ok-text-muted: #B6C2BF;         /* Sanftes Salbei-Grau */
+    --ok-accent: #52B6AC;             /* Helles, klares Mint-Türkis für Kontrast */
+    --ok-accent-hover: #70C9C0;
+    --ok-accent-contrast: #121716;
+    --ok-border: rgba(82, 182, 172, 0.22);
+    --ok-glass-bg: rgba(31, 40, 38, 0.65);
+    --ok-glass-border: rgba(182, 194, 191, 0.18);
+}
+
+/* ======================================================================== */
+/* 1. GLOBALE GRUNDLAGEN, TYPOGRAFIE & LAYOUT                               */
+/* ======================================================================== */
+body {
+    background-color: var(--ok-bg) !important;
+    color: var(--ok-text) !important;
+}
+
+.container {
+    max-width: 960px !important;
+    width: 100% !important;
+    margin-inline: auto !important;
+}
+
+h1 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ok-text);
+}
+
+h2, h3, h4, h5, h6 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ok-text);
+}
+
+a {
+    color: var(--ok-accent);
+    text-decoration-color: color-mix(in srgb, var(--ok-accent) 40%, transparent);
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--ok-accent-hover);
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--ok-border);
+    margin: 2.5rem 0;
+}
+
+/* Buttons */
+.btn,
+.btn-primary,
+button[type="submit"] {
+    background-color: var(--ok-accent) !important;
+    border-color: var(--ok-accent) !important;
+    color: var(--ok-accent-contrast) !important;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:hover,
+.btn-primary:hover,
+button[type="submit"]:hover {
+    background-color: var(--ok-accent-hover) !important;
+    border-color: var(--ok-accent-hover) !important;
+}
+
+/* Modular-Sektionen visuell abgrenzen */
+.bg-gray {
+    background-color: var(--ok-section-alt) !important;
+    border-top: 1px solid var(--ok-border);
+    border-bottom: 1px solid var(--ok-border);
+}
+
+/* Unterseiten-Wrapper nahtlos an Seitenhintergrund angleichen */
+#body-wrapper,
+main,
+main > .container,
+.content-wrapper,
+article {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* ======================================================================== */
+/* 2. NAVIGATION, LOGO & DROPDOWNS                                          */
+/* ======================================================================== */
+#header {
+background-color: var(--ok-bg-nav) !important;
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+border-bottom: 1px solid var(--ok-border);
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+#header .container {
+position: relative !important;
+}
+
+#header .navbar-section.logo {
+padding-left: 0;
+margin-left: 0;
+}
+
+#header .navbar-section.logo img,
+#header .navbar-section.logo svg {
+height: 2.25rem;
+width: auto;
+display: block;
+}
+
+#header .navbar-section a,
+#header .dropmenu ul li a {
+color: var(--ok-text) !important;
+font-weight: 500;
+}
+
+#header .navbar-section a:hover,
+#header .dropmenu ul li a:hover {
+color: var(--ok-accent) !important;
+}
+
+/* Dropdown-Untermenüs ("Standorte", "Info") */
+#header .dropmenu ul ul {
+background-color: var(--ok-bg) !important;
+border: 1px solid var(--ok-border);
+box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+border-radius: 6px;
+}
+
+/* Aktiver Menüpunkt (inkl. Hover-Schutz, damit Text hell bleibt) */
+#header .dropmenu ul li.active > a,
+#header .dropmenu ul li.active > a:hover,
+#header .navbar-section a.active,
+#header .navbar-section a.active:hover {
+background-color: var(--ok-accent) !important;
+color: var(--ok-accent-contrast) !important;
+border-radius: 4px;
+padding: 0.35rem 0.75rem;
+}
+
+/* Mobile Navigation (Off-Canvas im Quark2-Theme) */
+.mobile-menu,
+.overlay {
+    background-color: var(--ok-bg) !important;
+    color: var(--ok-text) !important;
+}
+
+/* ======================================================================== */
+/* 3. TEXT-LANGSWITCHER (Theme-angepasstes Milchglas)                       */
+/* ======================================================================== */
+.navbar-section.actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+}
+
+.navbar-lang-wrapper {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 5px 10px !important;
+    background-color: var(--ok-glass-bg) !important;
+    border: 1px solid var(--ok-glass-border) !important;
+    border-radius: var(--q2-radius-sm) !important;
+    font-family: var(--pico-font-family-sans-serif) !important;
+    line-height: 1 !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    box-shadow: var(--q2-shadow-card) !important;
+}
+
+.navbar-lang-wrapper a {
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    line-height: 1 !important;
+    letter-spacing: 0.03em !important;
+    color: var(--ok-text-muted) !important;
+    transition: color 0.15s ease !important;
+}
+
+.navbar-lang-wrapper a:hover,
+.navbar-lang-wrapper strong a {
+    color: var(--ok-accent) !important;
+}
+
+.navbar-lang-wrapper .lang-sep {
+    font-size: 0.75rem !important;
+    padding: 0 4px !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+    user-select: none !important;
+    color: var(--ok-border) !important;
+}
+
+.navbar-lang-wrapper strong a {
+    font-weight: 700 !important;
+    pointer-events: none !important;
+}
+
+@media (max-width: 420px) {
+    .navbar-section.actions {
+        gap: 0.4rem !important;
+    }
+    .navbar-lang-wrapper {
+        padding: 4px 7px !important;
+    }
+}
+
+/* ======================================================================== */
+/* 4. HERO-BEREICH & TRUST BAR                                              */
+/* ======================================================================== */
+.hero {
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 24, 23, 0.30) 0%,
+                                rgba(20, 24, 23, 0.62) 100%
+    );
+    z-index: 1;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1,
+.hero p {
+    color: #F9F7F2 !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Trust Bar im normalen Seitenfluss */
+.trust-bar {
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ok-text-muted);
+    padding: 0.75rem 1rem;
+    margin-block: 1.5rem;
+    border-top: 1px solid var(--ok-border) !important;
+    border-bottom: 1px solid var(--ok-border) !important;
+}
+
+.trust-bar strong {
+    color: var(--ok-text);
+}
+
+/* Trust Bar im Hero-Banner (immer helles Creme-Weiß auf dunklem Overlay) */
+.hero .trust-bar {
+    color: rgba(249, 247, 242, 0.90);
+    border-top-color: rgba(249, 247, 242, 0.25) !important;
+    border-bottom-color: rgba(249, 247, 242, 0.25) !important;
+}
+
+.hero .trust-bar strong {
+    color: #F9F7F2;
+}
+
+/* ======================================================================== */
+/* 5. ZITATE & KAESE BOX GRID                                               */
+/* ======================================================================== */
+blockquote {
+    background-color: var(--ok-quote-bg);
+    border-left: 4px solid var(--ok-accent);
+    color: var(--ok-text);
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 0 8px 8px 0;
+}
+
+.kaese-box {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: 2rem;
+}
+
+.kaese-box[data-layout="standard"] {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.kaese-box[data-layout="2col"] {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+    .kaese-box {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .kaese-box[data-layout="standard"],
+    .kaese-box[data-layout="2col"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .kaese-box {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .kaese-box[data-layout="standard"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .kaese-box[data-layout="2col"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.kaese-box-item {
+    display: flex;
+    flex-direction: column;
+    background: var(--ok-surface);
+    border: 1px solid var(--ok-border);
+    border-radius: var(--q2-radius-md);
+    box-shadow: var(--q2-shadow-card);
+    padding: 1.5rem 1.25rem;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.kaese-box-item:hover {
+    background: var(--ok-surface-hover);
+    box-shadow: var(--q2-shadow-raised);
+    transform: translateY(-2px);
+}
+
+.kaese-box-item > i:first-child,
+.kaese-box-item > p:first-child > i:only-child {
+    font-size: 1.5rem;
+    color: var(--ok-accent);
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.kaese-box-item h2,
+.kaese-box-item h3,
+.kaese-box-item h4,
+.kaese-box-item h5,
+.kaese-box-item h6 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: 0;
+    text-align: center;
+    color: var(--ok-text);
+}
+
+.kaese-box-item h2 i,
+.kaese-box-item h3 i,
+.kaese-box-item h4 i,
+.kaese-box-item h5 i,
+.kaese-box-item h6 i {
+    color: var(--ok-accent);
+    margin-right: 0.5em;
+}
+
+.kaese-box-item p,
+.kaese-box-item ul,
+.kaese-box-item ol {
+    color: var(--ok-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    margin: 0 0 0.75rem 0;
+}
+
+.kaese-box-item > :last-child {
+    margin-top: auto;
+    margin-bottom: 0;
+    padding-top: 0.75rem;
+}
+
+.kaese-box-item > p:last-child:has(> a.btn),
+.kaese-box-item > a.btn:last-child {
+    text-align: center;
+    align-self: center;
+}
+
+.kaese-box-item > :only-child {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+/* ======================================================================== /
+ / * 6. FAQ AKKORDEON                                                         /
+ / ======================================================================== */
+details.faq-item {
+    border: 1px solid var(--ok-border);
+    border-radius: 6px;
+    margin-bottom: 0.85rem;
+    padding: 0;
+    background: var(--ok-surface);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+details.faq-item[open] {
+    border-color: var(--ok-accent);
+    background: var(--ok-surface-hover);
+}
+
+details.faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1rem 2.75rem 1rem 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ok-text);
+    position: relative;
+    user-select: none;
+}
+
+details.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+details.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 1.15rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ok-accent);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+details.faq-item[open] summary::after {
+    content: "−";
+}
+
+details.faq-item summary:hover {
+    opacity: 0.88;
+}
+
+details.faq-item > *:not(summary) {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+    color: var(--ok-text-muted);
+}
+
+details.faq-item > *:nth-child(2) {
+    border-top: 1px solid var(--ok-border);
+    padding-top: 0.9rem;
+    margin-top: 0;
+}
+
+details.faq-item > *:last-child {
+    margin-bottom: 1.1rem;
+}
+
+/* ======================================================================== /
+ / 7. FOOTER & SCHWEBENDES VERT*RAUENS-BADGE                                 /
+ / ======================================================================== */
+#footer {
+background-color: var(--ok-surface) !important;
+color: var(--ok-text) !important;
+border-top: 1px solid var(--ok-border);
+}
+
+.floating-trust-badge {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.95rem;
+    background: var(--ok-surface);
+    color: var(--ok-text);
+    border: 1px solid var(--ok-border);
+    border-radius: 999px;
+    box-shadow: var(--q2-shadow-card);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.floating-trust-badge:hover {
+    transform: translateY(-2px);
+    background: var(--ok-surface-hover);
+    text-decoration: none;
+}
+
+.floating-trust-badge .trust-stars {
+    color: #f59e0b;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+    .floating-trust-badge {
+        bottom: 0.85rem;
+        left: 0.85rem;
+        padding: 0.45rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}

@@ -1,0 +1,31 @@
+enabled: true
+header-fixed: true
+header-animated: true
+header-transparent: false
+header-dark: false
+header-light: false
+sticky-footer: true
+theme-mode: auto
+accent-color: '#E2EFEA'
+blog-page: '/blog'
+fontawesome:
+  enabled: true
+  local: true
+custom_favicon:
+  user/themes/kaese2/images/favicon.svg:
+    name: favicon.svg
+    type: image/svg+xml
+    path: user/themes/kaese2/images/favicon.svg
+custom_logo:
+  user/themes/kaese2/images/logo/icon.svg:
+    name: icon.svg
+    type: image/svg+xml
+    path: user/themes/kaese2/images/logo/icon.svg
+streams:
+  schemes:
+    theme:
+      type: ReadOnlyStream
+      prefixes:
+        '':
+          - user/themes/kaese2
+          - user/themes/quark2
