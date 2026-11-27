@@ -425,9 +425,9 @@ blockquote {
     padding-top: 0;
 }
 
-/* ======================================================================== /
- / * 6. FAQ AKKORDEON                                                         /
- / ======================================================================== */
+/* ======================================================================== */
+/* 6. FAQ AKKORDEON                                                         */
+/* ======================================================================== */
 details.faq-item {
     border: 1px solid var(--ok-border);
     border-radius: 6px;
@@ -541,4 +541,8 @@ border-top: 1px solid var(--ok-border);
         padding: 0.45rem 0.8rem;
         font-size: 0.8rem;
     }
+}
+
+#footer .text-muted {
+color: var(--ok-text-muted) !important;
 }
