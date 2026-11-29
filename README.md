@@ -1,3 +1,6 @@
 # kaese2
 It really is a bad pun.
 Think dad jokes with wings.
+
+And a child theme for [Qark 2](https://github.com/getgrav/grav-theme-quark2) (theme for [lGrav CMS](https://github.com/getgrav/grav)).
+I use it on my website [Osteo-Kuehl.net](https://osteo-kuehl.net/about-me).
