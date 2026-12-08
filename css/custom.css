@@ -253,6 +253,10 @@ padding: 0.35rem 0.75rem;
     position: relative;
 }
 
+.hero.hero-focus-left {
+    background-position: left center !important;
+}
+
 .hero::before {
     content: "";
     position: absolute;
@@ -494,9 +498,9 @@ details.faq-item > *:last-child {
     margin-bottom: 1.1rem;
 }
 
-/* ======================================================================== /
- / 7. FOOTER & SCHWEBENDES VERT*RAUENS-BADGE                                 /
- / ======================================================================== */
+/* ======================================================================= */
+/* 7. FOOTER & SCHWEBENDES VERT*RAUENS-BADGE                               */
+/* ======================================================================= */
 #footer {
 background-color: var(--ok-surface) !important;
 color: var(--ok-text) !important;
@@ -545,4 +549,42 @@ border-top: 1px solid var(--ok-border);
 
 #footer .text-muted {
 color: var(--ok-text-muted) !important;
+}
+
+/* ======================================================================== */
+/* 8. ABOUT-ME LAYOUT (2-Spalten Text links + Portrait rechts)              */
+/* ======================================================================== */
+.about-intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    align-items: start;
+    margin-block: 2rem;
+}
+
+@media (min-width: 768px) {
+    .about-intro {
+        grid-template-columns: 1fr minmax(220px, 320px);
+        gap: 2.5rem;
+    }
+
+    .about-intro .about-media {
+        order: 2; /* Schiebt das Portrait auf Desktop nach rechts */
+    }
+
+    .about-intro .about-text {
+        order: 1;
+    }
+}
+
+.profile-portrait {
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--q2-radius-md, 8px);
+    border: 1px solid var(--ok-border);
+    box-shadow: var(--q2-shadow-card);
+    display: block;
 }
