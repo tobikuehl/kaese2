@@ -1,0 +1,11 @@
+title: About (2-Spalten Portrait)
+'@extends': default
+
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            header.media_order:
+              label: Portrait (erstes Bild wird rechts neben dem Text angezeigt)

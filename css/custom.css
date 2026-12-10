@@ -1,40 +1,62 @@
 /* ======================================================================== */
 /* 0. FARBVARIABLEN (Abgestimmt auf Hero-Banner: Creme, Schiefer & Mint)    */
 /* ======================================================================== */
-:root,
+html:root,
+html:root[data-theme="light"],
 html[data-theme="light"] {
-    --ok-bg: #FBFBF9;                 /* Dezentes, klares Alabaster-Weiß (kaum Gelb) */
+    color-scheme: light;
+    --ok-bg: #FBFBF9;                 /* Warmes Off-White / Creme */
     --ok-bg-nav: rgba(251, 251, 249, 0.92);
-    --ok-surface: #EDF5F2;            /* Deutlich helleres, feines Mint für Karten, FAQ & Footer */
+    --ok-surface: #EDF5F2;            /* Helles Mint für Karten, FAQ & Footer */
     --ok-surface-hover: #E2EFEA;
-    --ok-section-alt: #F2F5F4;        /* Sehr sanftes, kühles Salbei-Grau für .bg-gray */
-    --ok-quote-bg: #F4F7F6;           /* Dezenter Hauch von Salbei-Weiß für Zitate */
-    --ok-text: #272B2A;               /* Klares Anthrazit mit minimal kühler Note */
+    --ok-section-alt: #F2F5F4;        /* Sanftes Salbei-Creme für .bg-gray */
+    --ok-quote-bg: #F4F7F6;
+    --ok-text: #272B2A;               /* Klares Anthrazit */
     --ok-text-muted: #4D5553;
-    --ok-accent: #1F6E68;             /* Kräftiges Tief-Türkis für Buttons & Links */
+    --ok-accent: #1F6E68;             /* Kräftiges Tief-Türkis */
     --ok-accent-hover: #16524D;
     --ok-accent-contrast: #FBFBF9;
     --ok-border: rgba(31, 110, 104, 0.16);
     --ok-glass-bg: rgba(251, 251, 249, 0.70);
     --ok-glass-border: rgba(31, 110, 104, 0.18);
+
+    /* Quark 2 & PicoCSS Basis-Variablen im Light Mode synchronisieren */
+    --q2-bg: var(--ok-bg);
+    --q2-bg-elev: #FFFFFF;
+    --q2-bg-muted: var(--ok-section-alt);
+    --q2-text: var(--ok-text);
+    --q2-text-strong: #1A1D1C;
+    --q2-text-muted: var(--ok-text-muted);
+    --pico-background-color: var(--ok-bg);
+    --pico-color: var(--ok-text);
 }
 
-
-html[data-theme="dark"] {
-    --ok-bg: #161B1A;                 /* Tiefes Schiefer-Anthrazit (Shirt-Ton) */
+html:root[data-theme="dark"] {
+    color-scheme: dark;
+    --ok-bg: #161B1A;                 /* Tiefes Schiefer-Anthrazit */
     --ok-bg-nav: rgba(22, 27, 26, 0.90);
-    --ok-surface: #1F2826;            /* Dunkles Salbei-Schiefer für Karten/Footer */
+    --ok-surface: #1F2826;            /* Dunkles Salbei-Schiefer */
     --ok-surface-hover: #263230;
-    --ok-section-alt: #1C2322;        /* Leicht abgesetztes Schiefer-Salbei für .bg-gray */
-    --ok-quote-bg: #1B2221;           /* Ruhiges, warmes Dunkel-Schiefer für Zitate */
+    --ok-section-alt: #1C2322;
+    --ok-quote-bg: #1B2221;
     --ok-text: #F2EFE9;               /* Warmes Creme-Weiß */
-    --ok-text-muted: #B6C2BF;         /* Sanftes Salbei-Grau */
-    --ok-accent: #52B6AC;             /* Helles, klares Mint-Türkis für Kontrast */
+    --ok-text-muted: #B6C2BF;
+    --ok-accent: #52B6AC;             /* Helles Mint-Türkis */
     --ok-accent-hover: #70C9C0;
     --ok-accent-contrast: #121716;
     --ok-border: rgba(82, 182, 172, 0.22);
     --ok-glass-bg: rgba(31, 40, 38, 0.65);
     --ok-glass-border: rgba(182, 194, 191, 0.18);
+
+    /* Quark 2 & PicoCSS Basis-Variablen im Dark Mode synchronisieren */
+    --q2-bg: var(--ok-bg);
+    --q2-bg-elev: var(--ok-surface);
+    --q2-bg-muted: var(--ok-section-alt);
+    --q2-text: var(--ok-text);
+    --q2-text-strong: #FFFFFF;
+    --q2-text-muted: var(--ok-text-muted);
+    --pico-background-color: var(--ok-bg);
+    --pico-color: var(--ok-text);
 }
 
 /* ======================================================================== */
@@ -253,27 +275,46 @@ padding: 0.35rem 0.75rem;
     position: relative;
 }
 
+.hero.hero-focus-left {
+    background-position: left center !important;
+}
+
 .hero::before {
-    content: "";
+    /* content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
         to bottom,
-        rgba(20, 24, 23, 0.30) 0%,
-                                rgba(20, 24, 23, 0.62) 100%
+        rgba(20, 24, 23, 0.12) 0%,
+        rgba(20, 24, 23, 0.24) 100%
     );
-    z-index: 1;
+    z-index: 1; */
+    display: none;
 }
 
 .hero .container {
     position: relative;
     z-index: 2;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(20, 24, 23, 0.58) 0%,
+        rgba(20, 24, 23, 0.28) 55%,
+        transparent 82%
+    );
+    padding-block: 1.5rem;
+    /* border-radius: 12px; */
+}
+
+@media (min-width: 768px) {
+    .hero .container {
+        padding-block: 2.25rem;
+    }
 }
 
 .hero h1,
 .hero p {
     color: #F9F7F2 !important;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
 }
 
 /* Trust Bar im normalen Seitenfluss */
@@ -297,6 +338,7 @@ padding: 0.35rem 0.75rem;
     color: rgba(249, 247, 242, 0.90);
     border-top-color: rgba(249, 247, 242, 0.25) !important;
     border-bottom-color: rgba(249, 247, 242, 0.25) !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
 }
 
 .hero .trust-bar strong {
@@ -425,9 +467,9 @@ blockquote {
     padding-top: 0;
 }
 
-/* ======================================================================== /
- / * 6. FAQ AKKORDEON                                                         /
- / ======================================================================== */
+/* ======================================================================== */
+/* 6. FAQ AKKORDEON                                                         */
+/* ======================================================================== */
 details.faq-item {
     border: 1px solid var(--ok-border);
     border-radius: 6px;
@@ -494,9 +536,9 @@ details.faq-item > *:last-child {
     margin-bottom: 1.1rem;
 }
 
-/* ======================================================================== /
- / 7. FOOTER & SCHWEBENDES VERT*RAUENS-BADGE                                 /
- / ======================================================================== */
+/* ======================================================================= */
+/* 7. FOOTER & SCHWEBENDES VERT*RAUENS-BADGE                               */
+/* ======================================================================= */
 #footer {
 background-color: var(--ok-surface) !important;
 color: var(--ok-text) !important;
@@ -541,4 +583,46 @@ border-top: 1px solid var(--ok-border);
         padding: 0.45rem 0.8rem;
         font-size: 0.8rem;
     }
+}
+
+#footer .text-muted {
+color: var(--ok-text-muted) !important;
+}
+
+/* ======================================================================== */
+/* 8. ABOUT-ME LAYOUT (Mobile oben, Desktop Textumfluss rechts)             */
+/* ======================================================================== */
+.about-intro {
+    margin-block: 2rem;
+}
+
+.about-intro::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.about-intro .about-media {
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .about-intro .about-media {
+        float: right;
+        width: 320px;
+        margin-left: 2.25rem;
+        margin-bottom: 1rem;
+    }
+}
+
+.profile-portrait {
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--q2-radius-md, 8px);
+    border: 1px solid var(--ok-border);
+    box-shadow: var(--q2-shadow-card);
+    display: block;
 }

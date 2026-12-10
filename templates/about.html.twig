@@ -1,0 +1,20 @@
+{% extends 'partials/base.html.twig' %}
+
+{% set image = page.media.images|first %}
+
+{% block content %}
+    <article class="content-item">
+        {% if image %}
+            <div class="about-intro">
+                <div class="about-media">
+                    {{ image.html('', page.title, 'profile-portrait')|raw }}
+                </div>
+                <div class="about-text">
+                    {{ page.content|raw }}
+                </div>
+            </div>
+        {% else %}
+            {{ page.content|raw }}
+        {% endif %}
+    </article>
+{% endblock %}
