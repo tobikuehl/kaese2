@@ -619,39 +619,39 @@ color: var(--ok-text-muted) !important;
 }
 
 /* ======================================================================== */
-/* 9. KONTAKTFORMULAR (Abgestimmt auf --ok-* Variablen & PicoCSS)           */
+/* 9. FORMULARE (Abgestimmt auf --ok-* Variablen & PicoCSS)                 */
 /* ======================================================================== */
-#contact_practice input:not([type="checkbox"]):not([type="submit"]),
-#contact_practice select,
-#contact_practice textarea {
-background-color: var(--q2-bg-elev);
-color: var(--ok-text);
-border: 1px solid var(--ok-border);
-border-radius: 6px;
-transition: border-color 0.2s ease, box-shadow 0.2s ease;
+:is(#contact_practice, #keynote_inquiry) input:not([type="checkbox"]):not([type="submit"]),
+:is(#contact_practice, #keynote_inquiry) select,
+:is(#contact_practice, #keynote_inquiry) textarea {
+    background-color: var(--q2-bg-elev);
+    color: var(--ok-text);
+    border: 1px solid var(--ok-border);
+    border-radius: 6px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-#contact_practice input:not([type="checkbox"]):not([type="submit"]):focus-visible,
-#contact_practice select:focus-visible,
-#contact_practice textarea:focus-visible {
-border-color: var(--ok-accent);
-outline: 2px solid color-mix(in srgb, var(--ok-accent) 35%, transparent);
-outline-offset: 1px;
+:is(#contact_practice, #keynote_inquiry) input:not([type="checkbox"]):not([type="submit"]):focus-visible,
+:is(#contact_practice, #keynote_inquiry) select:focus-visible,
+:is(#contact_practice, #keynote_inquiry) textarea:focus-visible {
+    border-color: var(--ok-accent);
+    outline: 2px solid color-mix(in srgb, var(--ok-accent) 35%, transparent);
+    outline-offset: 1px;
 }
 
-#contact_practice input[type="checkbox"]:checked {
-background-color: var(--ok-accent);
-border-color: var(--ok-accent);
+:is(#contact_practice, #keynote_inquiry) input[type="checkbox"]:checked {
+    background-color: var(--ok-accent);
+    border-color: var(--ok-accent);
 }
 
 /* Fehlermeldungen von Grav Forms im Light & Dark Mode */
-#contact_practice .form-error,
-#contact_practice .has-error label {
-color: #c53030;
-font-weight: 600;
+:is(#contact_practice, #keynote_inquiry) .form-error,
+:is(#contact_practice, #keynote_inquiry) .has-error label {
+    color: #c53030;
+    font-weight: 600;
 }
 
-html:root[data-theme="dark"] #contact_practice .form-error,
-html:root[data-theme="dark"] #contact_practice .has-error label {
+html:root[data-theme="dark"] :is(#contact_practice, #keynote_inquiry) .form-error,
+html:root[data-theme="dark"] :is(#contact_practice, #keynote_inquiry) .has-error label {
     color: #fca5a5;
 }
