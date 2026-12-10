@@ -581,28 +581,28 @@ color: var(--ok-text-muted) !important;
 }
 
 /* ======================================================================== */
-/* 8. ABOUT-ME LAYOUT (2-Spalten Text links + Portrait rechts)              */
+/* 8. ABOUT-ME LAYOUT (Mobile oben, Desktop Textumfluss rechts)             */
 /* ======================================================================== */
 .about-intro {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-    align-items: start;
     margin-block: 2rem;
 }
 
+.about-intro::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.about-intro .about-media {
+    margin-bottom: 1.5rem;
+}
+
 @media (min-width: 768px) {
-    .about-intro {
-        grid-template-columns: 1fr minmax(220px, 320px);
-        gap: 2.5rem;
-    }
-
     .about-intro .about-media {
-        order: 2; /* Schiebt das Portrait auf Desktop nach rechts */
-    }
-
-    .about-intro .about-text {
-        order: 1;
+        float: right;
+        width: 320px;
+        margin-left: 2.25rem;
+        margin-bottom: 1rem;
     }
 }
 
