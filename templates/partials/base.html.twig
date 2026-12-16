@@ -144,6 +144,11 @@
         {% block body %}
             <section id="body-wrapper" class="section">
                 <div class="container">
+                    {% if page.header.trust_bar %}
+                        <div class="trust-bar">
+                            <strong>{{ page.header.trust_bar|raw }}</strong>
+                        </div>
+                    {% endif %}
                     {% block messages %}
                         {% include 'partials/messages.html.twig' ignore missing %}
                     {% endblock %}
