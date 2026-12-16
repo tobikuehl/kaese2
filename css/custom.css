@@ -601,6 +601,7 @@ color: var(--ok-text-muted) !important;
     .about-intro .about-media {
         float: right;
         width: 320px;
+        margin-top: 0.4rem;
         margin-left: 2.25rem;
         margin-bottom: 1rem;
     }
