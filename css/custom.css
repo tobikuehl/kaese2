@@ -209,6 +209,21 @@ a.btn.icon-arrow::before {
     content: "\f061"; /* Pfeil nach rechts (Weiterführende Links) */
 }
 
+/* Extern-Hinweis rechts hinter dem Button-Text (per Klasse .icon-external oder automatisch bei target="_blank") */
+a.btn.icon-external::after,
+a.btn[target="_blank"]::after {
+    font-family: "Font Awesome 7 Free";
+    font-weight: 900;
+    content: "\f08e"; /* fa-arrow-up-right-from-square */
+    display: inline-block;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    font-size: 0.78em;       /* Etwas dezenter als der Button-Text */
+    margin-left: 0.45rem;
+    opacity: 0.85;
+    vertical-align: 0.05em;
+}
+
 /* Abstand für mehrere Buttons in einem Absatz */
 p:has(> a.btn + a.btn) {
     display: flex;
