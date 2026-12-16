@@ -123,6 +123,29 @@ button[type="submit"]:hover {
     border-color: var(--ok-accent-hover) !important;
 }
 
+/* Gemeinsame Basis für Button-Icons per Klasse */
+a.btn[class*="icon-"]::before {
+    display: inline-block;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    margin-right: 0.5rem;
+    line-height: 1;
+}
+
+/* Google Brand-Icon (Font Awesome 7 Brands, Unicode \f1a0) */
+a.btn.icon-google::before {
+    font-family: "Font Awesome 7 Brands";
+    font-weight: 400;
+    content: "\f1a0";
+}
+
+/* Stern-Icon für ProvenExpert (Font Awesome 7 Free Solid, Unicode \f005) */
+a.btn.icon-star::before {
+    font-family: "Font Awesome 7 Free";
+    font-weight: 900;
+    content: "\f005";
+}
+
 /* Modular-Sektionen visuell abgrenzen */
 .bg-gray {
     background-color: var(--ok-section-alt) !important;
@@ -528,7 +551,7 @@ details.faq-item > *:last-child {
 }
 
 /* ======================================================================= */
-/* 7. FOOTER & SCHWEBENDES VERT*RAUENS-BADGE                               */
+/* 7. FOOTER & SCHWEBENDES VERTRAUENS-BADGE                                */
 /* ======================================================================= */
 #footer {
 background-color: var(--ok-surface) !important;
