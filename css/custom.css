@@ -147,18 +147,66 @@ a.btn[class*="icon-"]::before {
     line-height: 1;
 }
 
-/* Google Brand-Icon (Font Awesome 7 Brands, Unicode \f1a0) */
+/* --- Brands (Font Awesome 7 Brands) --- */
 a.btn.icon-google::before {
     font-family: "Font Awesome 7 Brands";
     font-weight: 400;
-    content: "\f1a0";
+    content: "\f1a0"; /* Google-Logo */
 }
 
-/* Stern-Icon für ProvenExpert (Font Awesome 7 Free Solid, Unicode \f005) */
+a.btn.icon-github::before {
+    font-family: "Font Awesome 7 Brands";
+    font-weight: 400;
+    content: "\f09b"; /* GitHub-Logo */
+}
+
+a.btn.icon-orcid::before {
+    font-family: "Font Awesome 7 Brands";
+    font-weight: 400;
+    content: "\f8d2"; /* ORCID-Logo */
+}
+
+/* --- Praxis, Kontakt & Inhalte (Font Awesome 7 Free Solid) --- */
+a.btn.icon-calendar::before {
+    font-family: "Font Awesome 7 Free";
+    font-weight: 900;
+    content: "\f073"; /* Kalender (für Doctolib / Terminbuchung) */
+}
+
+a.btn.icon-contact::before {
+    font-family: "Font Awesome 7 Free";
+    font-weight: 900;
+    content: "\f0e0"; /* Briefumschlag (für Kontakt / Anfrage) */
+}
+
+a.btn.icon-phone::before {
+    font-family: "Font Awesome 7 Free";
+    font-weight: 900;
+    content: "\f095"; /* Telefonhörer */
+}
+
+a.btn.icon-location::before {
+    font-family: "Font Awesome 7 Free";
+    font-weight: 900;
+    content: "\f3c5"; /* Standort-Pin (Kreuzberg / Mitte) */
+}
+
 a.btn.icon-star::before {
     font-family: "Font Awesome 7 Free";
     font-weight: 900;
-    content: "\f005";
+    content: "\f005"; /* Stern (ProvenExpert / Erfahrungen) */
+}
+
+a.btn.icon-keynote::before {
+    font-family: "Font Awesome 7 Free";
+    font-weight: 900;
+    content: "\f51c"; /* Vortrag / Person vor Tafel (Keynotes & Workshops) */
+}
+
+a.btn.icon-arrow::before {
+    font-family: "Font Awesome 7 Free";
+    font-weight: 900;
+    content: "\f061"; /* Pfeil nach rechts (Weiterführende Links) */
 }
 
 /* Abstand für mehrere Buttons in einem Absatz */
