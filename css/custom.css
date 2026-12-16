@@ -237,6 +237,17 @@ p:has(> a.btn) a.btn {
     margin-block: 0.25rem;
 }
 
+/* Inline-Links nach draußen */
+main a[target="_blank"]:not(.btn):not(:has(img))::after {
+    font-family: "Font Awesome 7 Free";
+    font-weight: 900;
+    content: "\f08e";
+    font-size: 0.75em;
+    margin-left: 0.3em;
+    opacity: 0.75;
+    display: inline-block;
+}
+
 /* Modular-Sektionen visuell abgrenzen */
 .bg-gray {
     background-color: var(--ok-section-alt) !important;
